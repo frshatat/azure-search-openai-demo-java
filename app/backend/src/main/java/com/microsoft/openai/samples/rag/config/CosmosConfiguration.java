@@ -25,6 +25,7 @@ public class CosmosConfiguration extends AbstractCosmosConfiguration {
 
     public CosmosConfiguration(TokenCredential tokenCredential) {
         this.tokenCredential = tokenCredential;
+    System.out.println("[DEBUG] CosmosConfiguration instantiated (should only appear if app.showChatHistoryCosmos=true)");
     }
 
     @Bean

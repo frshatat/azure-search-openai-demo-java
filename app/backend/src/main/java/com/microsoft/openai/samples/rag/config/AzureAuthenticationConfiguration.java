@@ -37,6 +37,7 @@ public class AzureAuthenticationConfiguration {
     @Bean
     @Profile("default")
     public TokenCredential managedIdentityTokenCredential() {
+        System.out.println("[DEBUG] managedIdentityTokenCredential() called: attempting to create Managed Identity credential, clientId=" + this.clientId);
         if (this.clientId.equals("system-managed-identity"))
             return new ManagedIdentityCredentialBuilder().build();
         else

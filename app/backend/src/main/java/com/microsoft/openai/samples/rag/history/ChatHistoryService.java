@@ -25,6 +25,7 @@ public class ChatHistoryService {
         this.databaseName = databaseName;
         this.repository = repository;
         this.chatHistoryItemContainerName = chatHistoryItemContainerName;
+    System.out.println("[DEBUG] ChatHistoryService instantiated (should only appear if app.showChatHistoryCosmos=true)");
     }
 
     public void saveSessionAndMessages(Session session, List<MessagePair> messagePairs) {
