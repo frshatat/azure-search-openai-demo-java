@@ -37,10 +37,10 @@
     "chatEmptyStateTitle": "Chat with your data",
     "chatEmptyStateSubtitle": "Ask anything or try an example",
     "defaultExamples": {
-        "1": "What are the upcoming key dates for my properties?",
+        "1": "What are the upcoming key dates by property? Include Pre-Application Meeting, Due Diligence Period, Approvals Period, Closing, Extension of Due Diligence Period",
         "2": "What is the purchase price and earnest money for my property at 2225 W Pinnacle Peak Rd, Phoenix, AZ?",
-        "3": "Draft a Purchase and Sale Agreement (PSA) for the property at 2225 W Pinnacle Peak Rd, Phoenix, AZ using the PSA template.",
-        "placeholder": "Type a new question (e.g. does my plan cover annual eye exams?)"
+        "3": "Input purchase price and earnest money terms for 2225 W Pinnacle Peak Rd, Phoenix, AZ using PSA template",
+        "placeholder": "Type a new question (e.g. upcoming key dates by property?)"
     },
     "askTitle": "Ask your data",
     "gpt4vExamples": {
