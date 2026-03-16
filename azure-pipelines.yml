@@ -1,0 +1,159 @@
+# Azure DevOps Pipeline for vequity-ai-search
+# Builds backend (Java/Maven), frontend (Node), Docker images, and deploys to Azure Container Apps
+
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+  # name: 'local-self-hosted-agent'
+
+variables:
+  # Set these in Azure DevOps Pipeline UI or variable group
+  AZURE_SUBSCRIPTION: 'rg-vequity-ai-search-conn'
+  # ACR details (override in variable group for different envs)
+  ACR_NAME: 'crtqjosusnulf4y'
+  ACR_LOGIN_SERVER: 'crtqjosusnulf4y.azurecr.io'
+  AZURE_RESOURCE_GROUP: 'rg-vequity-dev-ai-bot'
+
+stages:
+- stage: Build
+  displayName: 'Build All Apps'
+  jobs:
+  - job: Build_Backend
+    displayName: 'Build Backend'
+    steps:
+    - task: Maven@4
+      inputs:
+        mavenPomFile: 'app/backend/pom.xml'
+        goals: 'package'
+        javaHomeOption: 'JDKVersion'
+        jdkVersionOption: '1.17'
+        publishJUnitResults: true
+        testResultsFiles: '**/TEST-*.xml'
+    - script: |
+        BACKEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-backend:${BUILD_BUILDID}"
+        echo "Building backend Docker image: $BACKEND_IMAGE"
+        docker build --platform linux/amd64 -t $BACKEND_IMAGE app/backend
+      displayName: 'Build Backend Docker Image'
+    - task: AzureCLI@2
+      displayName: 'Push Backend Image to ACR'
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          set -euo pipefail
+          BACKEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-backend:${BUILD_BUILDID}"
+          echo "Logging into ACR: $(ACR_NAME)"
+          az acr login --name $(ACR_NAME)
+          echo "Pushing: $BACKEND_IMAGE"
+          docker push "$BACKEND_IMAGE"
+
+  - job: Build_Frontend
+    displayName: 'Build Frontend'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '20.x'
+    - script: |
+        cd app/frontend
+        npm ci
+        npm run build
+        cd ../..
+        FRONTEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-frontend:${BUILD_BUILDID}"
+        echo "Building frontend Docker image: $FRONTEND_IMAGE"
+        docker build --platform linux/amd64 -t $FRONTEND_IMAGE app/frontend
+      displayName: 'Build Frontend Docker Image'
+    - task: AzureCLI@2
+      displayName: 'Push Frontend Image to ACR'
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          set -euo pipefail
+          FRONTEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-frontend:${BUILD_BUILDID}"
+          echo "Logging into ACR: $(ACR_NAME)"
+          az acr login --name $(ACR_NAME)
+          echo "Pushing: $FRONTEND_IMAGE"
+          docker push "$FRONTEND_IMAGE"
+
+  - job: Build_Indexer
+    displayName: 'Build Indexer'
+    steps:
+    - task: Maven@4
+      inputs:
+        mavenPomFile: 'app/indexer/pom.xml'
+        goals: 'package'
+        javaHomeOption: 'JDKVersion'
+        jdkVersionOption: '1.17'
+        publishJUnitResults: true
+        testResultsFiles: '**/TEST-*.xml'
+    - script: |
+        INDEXER_IMAGE="${ACR_LOGIN_SERVER}/vequity-indexer:${BUILD_BUILDID}"
+        echo "Building indexer Docker image: $INDEXER_IMAGE"
+        docker build --platform linux/amd64 -t $INDEXER_IMAGE app/indexer
+      displayName: 'Build Indexer Docker Image'
+    - task: AzureCLI@2
+      displayName: 'Push Indexer Image to ACR'
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          set -euo pipefail
+          INDEXER_IMAGE="${ACR_LOGIN_SERVER}/vequity-indexer:${BUILD_BUILDID}"
+          echo "Logging into ACR: $(ACR_NAME)"
+          az acr login --name $(ACR_NAME)
+          echo "Pushing: $INDEXER_IMAGE"
+          docker push "$INDEXER_IMAGE"
+
+- stage: Deploy
+  displayName: 'Deploy All Apps'
+  dependsOn: Build
+  jobs:
+  - job: Deploy_Backend
+    displayName: 'Deploy Backend'
+    steps:
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          BACKEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-backend:${BUILD_BUILDID}"
+          az containerapp update \
+            --name ca-api-tqjosusnulf4y \
+            --resource-group $AZURE_RESOURCE_GROUP \
+            --image $BACKEND_IMAGE
+
+  - job: Deploy_Frontend
+    displayName: 'Deploy Frontend'
+    steps:
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          FRONTEND_IMAGE="${ACR_LOGIN_SERVER}/vequity-frontend:${BUILD_BUILDID}"
+          az containerapp update \
+            --name ca-web-tqjosusnulf4y \
+            --resource-group $AZURE_RESOURCE_GROUP \
+            --image $FRONTEND_IMAGE
+
+  - job: Deploy_Indexer
+    displayName: 'Deploy Indexer'
+    steps:
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: $(AZURE_SUBSCRIPTION)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          INDEXER_IMAGE="${ACR_LOGIN_SERVER}/vequity-indexer:${BUILD_BUILDID}"
+          az containerapp update \
+            --name ca-indexer-tqjosusnulf4y \
+            --resource-group $AZURE_RESOURCE_GROUP \
+            --image $INDEXER_IMAGE

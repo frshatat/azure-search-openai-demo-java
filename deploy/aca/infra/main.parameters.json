@@ -1,0 +1,202 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {
+      "value": "${AZURE_ENV_NAME}"
+    },
+    "resourceGroupName": {
+      "value": "${AZURE_RESOURCE_GROUP}"
+    },
+    "location": {
+      "value": "${AZURE_LOCATION}"
+    },
+    "principalId": {
+      "value": "${AZURE_PRINCIPAL_ID}"
+    },
+    "principalType": {
+      "value": "${AZURE_PRINCIPAL_TYPE=User}"
+    },
+    "openAiServiceName": {
+      "value": "${AZURE_OPENAI_SERVICE}"
+    },
+    "openAiResourceGroupName": {
+      "value": "${AZURE_OPENAI_RESOURCE_GROUP}"
+    },
+    "customOpenAiResourceGroupLocation": {
+      "value": "${AZURE_OPENAI_SERVICE_LOCATION}"
+    },
+    "openAiSkuName": {
+      "value": "S0"
+    },
+    "documentIntelligenceServiceName": {
+      "value": "${AZURE_DOCUMENT_INTELLIGENCE_SERVICE}"
+    },
+    "documentIntelligenceResourceGroupName": {
+      "value": "${AZURE_DOCUMENT_INTELLIGENCE_RESOURCE_GROUP}"
+    },
+    "documentIntelligenceSkuName": {
+      "value": "S0"
+    },
+    "searchIndexName": {
+      "value": "${AZURE_SEARCH_INDEX=gptkbindex}"
+    },
+    "searchServiceName": {
+      "value": "${AZURE_SEARCH_SERVICE}"
+    },
+    "searchServiceResourceGroupName": {
+      "value": "${AZURE_SEARCH_SERVICE_RESOURCE_GROUP}"
+    },
+    "searchServiceLocation": {
+      "value": "${AZURE_SEARCH_SERVICE_LOCATION}"
+    },
+    "searchServiceSkuName": {
+      "value": "${AZURE_SEARCH_SERVICE_SKU=standard}"
+    },
+    "searchQueryLanguage": {
+      "value": "${AZURE_SEARCH_QUERY_LANGUAGE=en-us}"
+    },
+    "searchQuerySpeller": {
+      "value": "${AZURE_SEARCH_QUERY_SPELLER=lexicon}"
+    },
+
+    "chatGptModelName": {
+      "value": "${AZURE_OPENAI_CHATGPT_MODEL=gpt-4o-mini}"
+    },
+    "chatGptModelVersion": {
+      "value": "${AZURE_OPENAI_CHATGPT_VERSION=2024-07-18}"
+    },
+    "chatGptDeploymentName": {
+      "value": "${AZURE_OPENAI_CHATGPT_DEPLOYMENT=gpt-4o-mini}"
+    },
+    "chatGptDeploymentCapacity": {
+      "value": "${AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY=80}"
+    },
+    "chatGptDeploymentSkuName": {
+      "value": "${AZURE_OPENAI_CHATGPT_DEPLOYMENT_SKU_NAME=Standard}"
+    },
+    "evalModelName":{
+      "value": "${AZURE_OPENAI_EVAL_MODEL}"
+    },
+    "evalModelVersion":{
+      "value": "${AZURE_OPENAI_EVAL_MODEL_VERSION}"
+    },
+    "evalDeploymentName": {
+      "value": "${AZURE_OPENAI_EVAL_DEPLOYMENT}"
+    },
+    "evalDeploymentSkuName":{
+      "value": "${AZURE_OPENAI_EVAL_DEPLOYMENT_SKU}"
+    },
+    "evalDeploymentCapacity":{
+      "value": "${AZURE_OPENAI_EVAL_DEPLOYMENT_CAPACITY}"
+    },
+    "embeddingModelName": {
+      "value": "${AZURE_OPENAI_EMB_MODEL}"
+    },
+    "embeddingModelVersion": {
+      "value": "${AZURE_OPENAI_EMB_MODEL_VERSION}"
+    },
+    "embeddingDeploymentName": {
+      "value": "${AZURE_OPENAI_EMB_DEPLOYMENT}"
+    },
+     "embeddingDeploymentVersion":{
+      "value": "${AZURE_OPENAI_EMB_DEPLOYMENT_VERSION}"
+    },
+    "embeddingDeploymentSkuName":{
+      "value": "${AZURE_OPENAI_EMB_DEPLOYMENT_SKU}"
+    },
+    "embeddingDeploymentCapacity": {
+      "value": "${AZURE_OPENAI_EMB_DEPLOYMENT_CAPACITY}"
+    },
+      "embeddingDimensions": {
+      "value": "${AZURE_OPENAI_EMB_DIMENSIONS}"
+    },
+    "useApplicationInsights": {
+      "value": "${AZURE_USE_APPLICATION_INSIGHTS=true}"
+    },
+     "useChatHistoryBrowser": {
+      "value": "${USE_CHAT_HISTORY_BROWSER=false}"
+    },
+    "useChatHistoryCosmos": {
+      "value": "${USE_CHAT_HISTORY_COSMOS=false}"
+    },
+    "enableGlobalDocumentAccess": {
+      "value": "${AZURE_ENABLE_GLOBAL_DOCUMENT_ACCESS=true}"
+    },
+  
+    "cosmosDbSkuName": {
+      "value": "${AZURE_COSMOSDB_SKU=serverless}"
+    },
+    "cosmodDbResourceGroupName": {
+      "value": "${AZURE_COSMOSDB_RESOURCE_GROUP}"
+    },
+    "cosmosDbLocation": {
+      "value": "${AZURE_COSMOSDB_LOCATION}"
+    },
+    "cosmosDbAccountName": {
+      "value": "${AZURE_COSMOSDB_ACCOUNT}"
+    },
+    "cosmosDbThroughput": {
+      "value": "${AZURE_COSMOSDB_THROUGHPUT}"
+    },
+      "useAuthentication": {
+      "value": "${AZURE_USE_AUTHENTICATION=false}"
+    },
+     "authTenantId": {
+      "value": "${AZURE_AUTH_TENANT_ID}"
+    },
+    "serverAppId": {
+      "value": "${AZURE_SERVER_APP_ID}"
+    },
+    "clientAppId": {
+      "value": "${AZURE_CLIENT_APP_ID}"
+    },
+
+    "useEval": {
+      "value": "${USE_EVAL=false}"
+    },
+    "useSafetyEval": {
+      "value": "${USE_SAFETY_EVAL=false}"
+    },
+    "apiAppExists": {
+      "value": false
+    },
+    "webAppExists": {
+      "value": false
+    },
+    "indexerAppExists": {
+      "value": false
+    },
+    "sharepointTenantId": {
+      "value": "${SHAREPOINT_TENANT_ID=}"
+    },
+    "sharepointClientId": {
+      "value": "${SHAREPOINT_CLIENT_ID=}"
+    },
+    "sharepointClientSecret": {
+      "value": "${SHAREPOINT_CLIENT_SECRET=}"
+    },
+    "sharepointSiteUrl": {
+      "value": "${SHAREPOINT_SITE_URL=}"
+    },
+    "dataverseEnvironmentUrl": {
+      "value": "${DATAVERSE_ENVIRONMENT_URL=}"
+    },
+    "dataverseClientId": {
+      "value": "${DATAVERSE_CLIENT_ID=}"
+    },
+    "dataverseClientSecret": {
+      "value": "${DATAVERSE_CLIENT_SECRET=}"
+    },
+    "dataverseTenantId": {
+      "value": "${DATAVERSE_TENANT_ID=}"
+    },
+    "keyVaultName": {
+      "value": "${AZURE_KEY_VAULT_NAME=}"
+    },
+    "useKeyVault": {
+      "value": "${USE_KEY_VAULT=true}"
+    }
+
+  }
+}

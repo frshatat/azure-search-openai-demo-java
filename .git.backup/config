@@ -1,0 +1,36 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
+[branch "main"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/main
+[remote "origin"]
+	url = https://vequity-digital@dev.azure.com/vequity-digital/vequity-ai-search/_git/vequity-ai-search
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "us1_replace_blobstorage"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/us1_replace_blobstorage
+[branch "fix_pipeline"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/fix_pipeline
+[branch "us_refactor_removeblobstorage"]
+	vscode-merge-base = origin/us1_replace_blobstorage
+[branch "psa_template_configuration"]
+	vscode-merge-base = origin/us1_replace_blobstorage
+	remote = origin
+	merge = refs/heads/psa_template_configuration
+[pull]
+	rebase = true
+[branch "multimodal_implementation"]
+	remote = origin
+	merge = refs/heads/multimodal_implementation
+[remote "github"]
+	url = https://github.com/frshatat/azure-search-openai-demo-java.git
+	fetch = +refs/heads/*:refs/remotes/github/*

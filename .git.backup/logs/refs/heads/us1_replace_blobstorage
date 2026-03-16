@@ -1,0 +1,11 @@
+0000000000000000000000000000000000000000 b023c9277ccc867273b8ad6b487cdf770156bf37 faris <farisshatat4@gmail.com> 1758665317 -0700	branch: Created from HEAD
+b023c9277ccc867273b8ad6b487cdf770156bf37 6317e8146afccb17d8149fa326cc940fbff53fd1 faris <farisshatat4@gmail.com> 1758672277 -0700	commit: register vequity-index-cli with azure ad to connect to sharepoint api, and refactor
+6317e8146afccb17d8149fa326cc940fbff53fd1 8165f3e7ee8b7285460184c9ac20fed5bcd883f1 faris <farisshatat4@gmail.com> 1758684630 -0700	commit: integrate SharePoint webhook for document indexing
+8165f3e7ee8b7285460184c9ac20fed5bcd883f1 f86bc619ded1e8a0e438bc0bc10ef9be672d412a faris <farisshatat4@gmail.com> 1758839533 -0700	commit: update sharepoint
+f86bc619ded1e8a0e438bc0bc10ef9be672d412a db80d83db0e7ee6652f0626e14dff9d48f850048 faris <farisshatat4@gmail.com> 1758926167 -0700	commit: update to support sharepoint document index
+db80d83db0e7ee6652f0626e14dff9d48f850048 95f843bd7d21c0eab9c707052b4a64d64c64277a faris <farisshatat4@gmail.com> 1758928712 -0700	commit: remove data
+95f843bd7d21c0eab9c707052b4a64d64c64277a 8b6351e42f5b154e0ef6b2539ec13cd05e4a169c faris <farisshatat4@gmail.com> 1758928788 -0700	rebase (finish): refs/heads/us1_replace_blobstorage onto 93dc1bb8468294569f2a845eb549bc3697161ecb
+8b6351e42f5b154e0ef6b2539ec13cd05e4a169c 797853c6cf3af2fd239c66c7727974a5383dddcb faris <farisshatat4@gmail.com> 1758928862 -0700	merge origin/us1_replace_blobstorage: Merge made by the 'ort' strategy.
+797853c6cf3af2fd239c66c7727974a5383dddcb a1aae6c0495d84082029355e641d663b9a40a672 faris <farisshatat4@gmail.com> 1758931142 -0700	commit: fix issue related to blank content
+a1aae6c0495d84082029355e641d663b9a40a672 e1f08fdd29dd20553e09e7290676ccadd71133b6 faris <farisshatat4@gmail.com> 1758932063 -0700	commit: fix cli
+e1f08fdd29dd20553e09e7290676ccadd71133b6 637af8b7f42f9db6ea489d8c7862a2fd25c1b69a faris <farisshatat4@gmail.com> 1759006183 -0700	commit: refactor code to use sharepoint permission to access specific files and update indexing to add sharepoint permssion as metadata
